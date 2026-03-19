@@ -6,11 +6,13 @@ import AmortizationTable from './components/AmortizationTable';
 
 function App() {
   const [results, setResults] = useState(null);
+  const [fees, setFees] = useState(null);
   const [showAmortization, setShowAmortization] = useState(false);
 
-  const handleCalculate = (price, rate, term) => {
+  const handleCalculate = (price, rate, term, tax, insurance, other) => {
     const calculationResults = calculateAmortizationSchedule(price, rate, term);
     setResults(calculationResults);
+    setFees({ tax, insurance, other });
     setShowAmortization(false);
   };
 
@@ -28,7 +30,7 @@ function App() {
           </div>
 
           <div className="bg-white rounded-xl shadow-lg p-6">
-            <ResultsDisplay results={results} />
+            <ResultsDisplay results={results} fees={fees} />
           </div>
         </div>
 

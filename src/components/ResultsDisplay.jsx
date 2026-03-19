@@ -1,7 +1,7 @@
 import React from 'react';
 import { formatCurrency } from '../utils/mortgage';
 
-const ResultsDisplay = ({ results }) => {
+const ResultsDisplay = ({ results, fees }) => {
   if (!results) {
     return (
       <div className="text-center py-12">
@@ -17,6 +17,8 @@ const ResultsDisplay = ({ results }) => {
 
   const totalPaid = results.monthlyPayment * results.balance.length;
   const totalInterest = totalPaid - results.balance[0];
+  const totalMonthlyFees = (fees?.tax || 0) + (fees?.insurance || 0) + (fees?.other || 0);
+  const totalMonthlyPayment = results.monthlyPayment + totalMonthlyFees;
 
   return (
     <div>
@@ -28,6 +30,35 @@ const ResultsDisplay = ({ results }) => {
           <p className="text-2xl font-bold text-indigo-700">
             {formatCurrency(results.monthlyPayment)}
           </p>
+        </div>
+
+        <div className="bg-green-50 rounded-lg p-4 border border-green-200">
+          <p className="text-sm text-green-600 font-medium mb-1">Total Monthly Payment (with fees)</p>
+          <p className="text-2xl font-bold text-green-700">
+            {formatCurrency(totalMonthlyPayment)}
+          </p>
+        </div>
+
+        <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+          <p className="text-sm text-gray-600 font-medium mb-2">Monthly Fees Breakdown:</p>
+          <div className="space-y-1">
+            <div className="flex justify-between text-sm">
+              <span className="text-gray-600">Tax:</span>
+              <span className="font-medium">{formatCurrency(fees?.tax || 0)}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-gray-600">Insurance:</span>
+              <span className="font-medium">{formatCurrency(fees?.insurance || 0)}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-gray-600">Other:</span>
+              <span className="font-medium">{formatCurrency(fees?.other || 0)}</span>
+            </div>
+            <div className="flex justify-between text-sm font-semibold pt-1 border-t border-gray-300">
+              <span className="text-gray-700">Total Fees:</span>
+              <span className="text-gray-800">{formatCurrency(totalMonthlyFees)}</span>
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
